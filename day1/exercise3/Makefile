@@ -1,17 +1,21 @@
 CXX = g++
 Makeflags = -Wall -Wextra -g -std=c++17
+SRC = hello.cc name.cc
+OBJ = $(SRC:.cc=.o)
+HED = $(SRC:.cc=.d)
+
 all: hello
-hello: hello.o name.o 
-	${CXX} ${Makeflags} hello.o name.o -o hello  
 
-hello.o: hello.cc 
-	${CXX} ${Makeflags} -c hello.cc -o hello.o
+hello: $(OBJ) 
+	${CXX} ${Makeflags} $+  -o $@  
 
-name.o : name.cc
-	${CXX} ${Makeflags} -c name.cc -o name.o
+%.o: %.cc Makefile
+	${CXX} ${Makeflags} -c -o $@ $<
 
 clean:
-	rm -f hello hello.o
+	rm -f hello $(OBJ) $(HED) 
+
+-include $(HED)
 
 
 

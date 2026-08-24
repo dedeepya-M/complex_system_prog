@@ -1,6 +1,6 @@
 #include<iostream>
 #include <string>
-std::string name();
+#include "name.hh"
 
 int main(int argc, char *argv[])
 {
